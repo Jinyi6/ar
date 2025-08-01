@@ -1,0 +1,5 @@
+from scripts.experiment_init.zebra_grid_init import experiment_init as experiment_init_zebragrid
+from scripts.experiment_init.theoremqa_init import experiment_init as experiment_init_theoremqa
+from scripts.experiment_init.aime_init import experiment_init as experiment_init_aime
+from scripts.experiment_init.bbh_init import experiment_init as experiment_init_bbh
+from scripts.experiment_init.math_init import experiment_init as experiment_init_math

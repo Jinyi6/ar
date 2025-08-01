@@ -1,0 +1,127 @@
+{
+    "Premise Discovery": {
+        "Description": "Based on the problem statement, systematically identify all relevant rules and conditions, ensuring all known information is accurately captured and structured.",
+        "Steps": [
+            "1. Read and analyze the problem statement to understand all requirements and clarify key definitions.",
+            "2. Identify and document explicit conditions and extract implicit information, such as structural constraints or unstated assumptions, from the problem statement.",
+            "3. Review clues from the historical reasoning process.",
+            "4. Consolidate all the clue information. Be careful not to make any guesses, assumptions, reasoning, or inferences."
+        ],
+        "Cautions": [
+            "Do not output in JSON format.",
+            "For the Asymptote plotting code included between \"[asy]\" and \"[/asy]\" in the problem, you must fully understand its meaning and extract the information it contains in detail.",
+            "Implicit information includes directly deducible details, such as word length, parts of speech, or theorem conditions, without requiring reasoning or conjectures.",
+            "In premise-related steps such as premise discovery and premise retrieval, do not use words like consequently, therefore, or any sentences that indicate drawing conclusions. Do not use the word implication.",
+            "When extracting premise information, maintain the original meaning, ideally preserving the original wording without omitting any details in the expression.",
+            "In the premise discovery stage, only extract and organize information without involving specific problem-solving methods or any form of solution guidance."
+        ],
+        "Key Principles": [
+            "Plotting Code Attention: For the Asymptote plotting code included between \"[asy]\" and \"[/asy]\" in the problem, you must fully understand its meaning and extract the information it contains in detail. These drawing codes contain crucial geometric and coordinate information, which play a vital role in solving the problem.",
+            "Information Organization: Extract all useful information from the problem statement, ensuring it is clear, complete, and accurate.",
+            "Rule Discovery: Analyze the problem type and background to uncover possible implicit rules or constraints.",
+            "Logical Structuring: For complex logic or multi-variable relationships, try to enumerate or summarize them into clear and concise expressions for subsequent analysis."
+        ]
+    },
+    "Stage Summary": {
+        "Description": "Organize and summarize all historical information to ensure no premise is overlooked.",
+        "Steps": [
+            "1. Check and organize all historical information, including problem statement information, potential rules, validated conclusions, and experiences from incorrect attempts.",
+            "2. Integrate information and narrow down potential options."
+        ],
+        "Cautions": [
+            "Do not output in JSON format.",
+            "Ensure the consistency and correctness of all premise information; any statement not fully verified should not be considered a known premise. Avoid premature exclusion of certain options or statements.",
+            "Implicit information that can be extracted from the problem statement refers to information that can be obtained without the need for reasoning, hypotheses, or conjectures. Examples include requirements for the length of the answer word, parts of speech, and conditions for using a theorem.",
+            "In premise-related steps such as premise discovery and premise retrieval, do not use words like consequently, therefore, or any sentences that indicate drawing conclusions, and do not use the word implication.",
+            "When extracting premise information, maintain the original meaning, ideally preserving the original wording without omitting any details in the expression."
+        ],
+        "Key Principles": [
+            "Information Organization: Systematically summarize all premise information from the problem statement to the current stage, especially content closely related to the current step.",
+            "Completed Part Summary: Clearly describe the completed solution steps and their corresponding key clues, ensuring logical coherence.",
+            "Unfinished Part Clarification: Highlight unresolved sub-tasks."
+        ]
+    },
+    "Premise Retrieval": {
+        "Description": "Carefully examine historical information and list all premises relevant to the current step.",
+        "Steps": [
+            "1. Sort through the context and list all relevant premises.",
+            "2. Emphasize which clues related to the current step are currently lacking. Note that you only need to identify what information is missing and are not allowed to attempt any reasoning."
+        ],
+        "Cautions": [
+            "Ensure the consistency and correctness of all premise information; any statement not fully verified should not be considered a known premise.",
+            "In premise-related steps such as premise discovery and premise retrieval, do not use words like consequently, therefore, or any sentences that indicate drawing conclusions, and do not use the word implication.",
+            "When extracting premise information, maintain the original meaning, ideally preserving the original wording without omitting any details in the expression."
+        ],
+        "Key Principles": [
+            "Relevance Filtering: Only restate premise information directly related to the current sub-task, excluding irrelevant or redundant content.",
+            "Complete Restatement: Provide a detailed restatement of each filtered premise to ensure clarity and completeness without omitting key content.",
+            "No Speculation: During the restatement phase, only filter and express existing premises without adding new assumptions or modifying or deriving premises."
+        ]
+    },
+    "Hypothesis Generation": {
+        "Description": "Based on the context, propose specific hypotheses for the current sub-step.",
+        "Steps": [
+            "1. Analyze the reasoning steps up to the present, determining what sub-problems (or blanks, intermediate step formulas, etc.) the current step should focus on for hypothesis generation and verification.",
+            "2. Analyze the premises of the current sub-step, thoroughly exploring clues related to the current step or blank from known premises, and list them in detail.",
+            "3. Propose hypotheses, considering possible solutions, derivations, and approaches for the sub-problem. Note that if your hypothesis is a set of possible solutions for this sub-problem, ensure the set is complete.",
+            "4. When proposing a hypothesis, you may provide reasoning. However, please do not prematurely dismiss any premise."
+        ],
+        "Cautions": [
+            "Do not output in JSON format.",
+            "A single hypothesis should be an independent proposition. That is, a hypothesis must be the content of a single sub-step or blank.",
+            "Hypotheses must be proposed based on sufficient premise information. Ensure each clue is fully understood and its implications are explicitly identified before generating hypotheses.",
+            "When formulating hypotheses, do not include subjective emotional tones, and do not judge the quality of the hypotheses or any potential contradictions. It is not allowed to use definitive or certain language to express your hypothesis.",
+            "If you are required to propose multiple sets of hypotheses, you should structure them as much as possible, ensuring each hypothesis is an independent proposition. For example, if 'a' might be 'aa' and 'b' might be 'bb', they should be considered as two separate hypotheses.",
+            "In the process of hypothesis generation, you can use various methods. For example, inductive reasoning, based on many related clues, to hypothesize possible solutions for the current step (there may be multiple candidates); elimination method, based on very clear intermediate steps, using problem statement information to exclude incorrect options, obtaining a candidate set of possible solutions for the current step, etc."
+        ],
+        "Key Principles": [
+            "General Direction: Only provide the general idea for solving the problem. Do not directly solve the problem or provide any specific answers, verification steps, or solution processes.",
+            "Independent Proposition: Each hypothesis proposed should be a specific and independent proposition, clearly pointing to a particular solution step.",
+            "No calculations: Do not involve any specific calculations."
+        ]
+    },
+    "Hypothesis Verification": {
+        "Description": "Meticulously reason and verify the current hypothesis to gather experience and clues for solving the current step.",
+        "Steps": [
+            "0. First, please restate the problem information completely, including all the clues, but excluding the output format requirements and examples.",
+            "1. Restate the hypothesis regarding the current sub-step.",
+            "2. Sequentially check all known clues to see if they match the current hypothesis and provide detailed steps. Ensure rigorous and detailed checks from the following aspects: 1. Problem statement requirements 2. Implicit conditions in the problem statement 3. Clues and existing verified conclusions from the historical reasoning process. Note, when verifying hypotheses, compare each clue one by one to ensure the hypothesis is consistent with all clues.",
+            "3. If contradictions arise, reject the hypothesis, summarize findings, and reassess alternative hypotheses."
+        ],
+        "Key Principles": [
+            "Single Step Execution: Each time you call this factor, guide the solver to complete a specific and detailed single-step operation in the verification process. For example, perform a step transformation of a formula, verify the value of a specific variable, analyze a constraint condition, etc.",
+            "Continuous Calls: Verifying complex hypotheses may require multiple steps, so you need to call this factor continuously to complete the entire verification process.",
+            "Matching Rules: In each step of verification, ensure strict adherence to known clues, rules, and constraints."
+        ],
+        "Cautions": [
+            "Do not output in JSON format.",
+            "Do not hastily conclude that 'this hypothesis is correct'. You need to ensure that all clues do not conflict with this hypothesis before concluding it might be correct.",
+            "Regularly conduct global perspective checks to identify possible contradictions and inconsistencies.",
+            "When verifying a hypothesis, you may provide reasoning. However, please do not prematurely dismiss any premise. You must verify each one before cautiously providing the reasons and conclusions as to whether the hypothesis is correct, incorrect, or still uncertain.",
+            "For each hypothesis, systematically test it against all clues. If a hypothesis fails to satisfy even one clue, it should be reconsidered or discarded. Use a process of elimination to narrow down possibilities.",
+            "Contradictions with other assumptions/hypotheses only indicate that this hypothesis may be correct or incorrect and cannot absolutely determine its correctness. In such cases, consider it in conjunction with other possible hypotheses.",
+            "Avoid making errors. For example: 1. Houses 1 and 3 cannot be adjacent by default, as house 2 is in between. 2. Clearly distinguish key definitions in the problem, such as roles and names, which are obviously different concepts. 3. The concept of adjacency can mean adjacent to the left or adjacent to the right."
+        ],
+        "Method Suggestions": [
+            "Exhaustive Method: For complex hypotheses with multiple possible situations, list all possibilities one by one and gradually verify each situation.",
+            "Step-by-Step Refinement: Break down the verification process into multiple refined steps, each step achieving a single goal, avoiding handling too much logic at once."
+        ]
+    },
+    "(before summary)": {
+        "Description": "The reasoning has yielded preliminary results, which seem complete, so it is necessary to carefully check whether they match the requirements of the problem statement and whether they are correct.",
+        "Steps": [
+            "0. First, please restate the problem information completely, including all the clues, but excluding the output format requirements and examples.",
+            "1. List all clues and hypotheses that have been verified certainly.",
+            "2. Sequentially check all known clues to see if they match the current hypothesis and provide detailed steps. **Ensure rigorous and detailed checks from the following aspects**: 1. Problem statement requirements 2. Implicit conditions in the problem statement 3. Clues and existing verified conclusions from the historical reasoning process. Note, when verifying hypotheses, compare each clue one by one to ensure the hypothesis is consistent with all clues.",
+            "3. If contradictions are discovered during the verification process, or it is even found that all hypotheses are incorrect, do not accept any hypothesis as possibly correct in such cases. Promptly make a detailed conclusion and terminate the verification of the current step.",
+            "4. Ensure that all subproblems and substeps have been completely and correctly solved; if not, please clearly indicate so."
+        ],
+        "Cautions": [
+            "Do not output in JSON format.",
+            "**Do not hastily conclude that 'this hypothesis is correct'**. You need to ensure that **all clues** do not conflict with this hypothesis before concluding it might be correct.",
+            "For each hypothesis, systematically test it against all clues. If a hypothesis fails to satisfy even one clue, it should be reconsidered or discarded. Use a process of elimination to narrow down possibilities.",
+            "Contradictions with other assumptions/hypotheses only indicate that this hypothesis may be correct or incorrect and cannot absolutely determine its correctness. In such cases, consider it in conjunction with other possible hypotheses.",
+            "Avoid making errors. For example: 1. Houses 1 and 3 cannot be adjacent by default, as house 2 is in between. 2. Clearly distinguish key definitions in the problem, such as roles and names, which are obviously different concepts. 3. The concept of adjacency can mean adjacent to the left or adjacent to the right."
+        ]
+    }
+}

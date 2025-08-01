@@ -1,0 +1,93 @@
+低级错误
+1. 计算错误 比如
+a. 非常简单的错误，向量计算时“\end{vmatrix} = \mathbf{i}(5 \cdot 2 - 5 \cdot 6) - \mathbf{j}(-4 \cdot 2 - 5 \cdot 4) + \mathbf{k}(-4 \cdot 6 - 5 \cdot 4) = \mathbf{i}(-10) - \mathbf{j}(-18) + \mathbf{k}(-36 + 20) = -10\mathbf{i} + 18\mathbf{j} - 16\mathbf{k}”（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testprecalculus659.log）
+
+2. 前提信息错误 比如
+a.在进行前提发现时，把题目中给的“TARGET”这几个字母给拆成了T, R, A, G, E, and R这几个字母（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testcounting_and_probability381.log）
+
+3. 前后逻辑矛盾 比如
+a. 在前一步说\(3^x = 7^x\) 有唯一的解 \(x = 0\)，但是后面又说This solution matches the known clue that for \(x \geq 0\), \(3^x - 7^x < 0\)，明显没有考虑到x = 0时， \(3^x - 7^x = 0\)（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testintermediate_algebra1571.log）
+b. 前面说 $5!$包含因数1、2、3、4、5，但是后面却直接说 $5!$的因数就是1、2、3、4、5（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testprealgebra488.log）
+
+4. 数字大小错误或者说逻辑错误 比如说“\(2^{12}\) is not the smallest positive integer other than 1 that is both a perfect cube and a perfect fourth power, as \(4^{12}\) is smaller.”，搞错2^12和4^12的大小关系（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testnumber_theory296.log）
+
+中级错误
+1. 验证假设时和假设的信息对不上，或者说无中生有一些错误信息加在假设上 比如
+a. 十位上的数应该乘上240，但是突然在假设上说应该乘上2400（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testcounting_and_probability792.log）
+
+高级错误
+1. 提出的假设不全面 比如
+a. 求切线斜率什么时候最大时，缺少完整的考虑（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testalgebra2700.log）
+2. 公式使用不正确 比如
+a. 在使用Principle of Inclusion-Exclusion时候，没有将重叠部分减去两次（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testcounting_and_probability1004.log）
+
+一些meta修改的建议：
+1. 面对数学问题时，应该注意寻找规律和一些潜在的可能可以使用的公式，而不是胡乱地去列举
+
+误判的题目
+1. 解答结果写成25000，答案写的是25,\\!000，给判错（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testprealgebra379.log）
+2. 解答结果写成方程形式x^2 - 10x + 41 = 0，答案写的是x^2-10x+41（logs\math\64_Qwen\Qwen2.5-7B-Instruct_0.05_10_v1_2025-01-11_205011\testintermediate_algebra40.log）
+
+Logical_Contradictions:
+Check whether there are any logical contradictions in the following multi-step process. When multiple steps are involved, information between steps may conflict, such as misinterpreting or incorrectly writing an expression derived from a previous step. Carefully verify whether each step logically follows from the previous one.
+
+Expression_Inconsistencies:
+Review the calculation steps below and check whether there are any inconsistencies in expressions between steps. For instance, if an equation to be solved is stated in one step and then mistakenly rewritten as another equation in the next step, identify such errors.
+
+Common_Sense_Errors:
+Identify any errors violating basic common sense, such as claiming that 1 is greater than 2.
+
+Cauculation_Errors:
+Please verify whether the following calculations have any issues. Specifically, when multiple consecutive equations are involved, check whether there are errors in the calculations between equations and whether the expressions between equations are copied correctly.
+
+Inequality_Errors:
+Examine the reasoning process for issues involving inequalities. If no inequalities are involved, state there are no problems. If inequalities are present, check whether boundary points are individually considered and explicitly stated in the conclusion. If not, suggest explicitly addressing boundary points in the conclusion, then compare the revised conclusion with the original to ensure no contradictions, particularly concerning boundary points.
+
+Formulas_Use_Errors:
+Please check whether the use of formulas in the reasoning process below is correct or not, and whether there are any errors in the application of formulas. If the use of physical formulas is involved, you can check whether the formulas are used correctly by examining the units of measurement of the variables.
+
+
+### Suggested Checking Methods  
+
+**1. Logical_Contradictions**  
+- **Method**:  
+  1. Break down the multi-step reasoning process and verify each step sequentially to ensure it logically follows from the previous step.  
+  2. Compare the reasoning, assumptions, and conclusions of each step with its premises to ensure they are consistent.  
+  3. For conditional branches or hypotheses, check each possibility individually to confirm there are no overlooked or contradictory assumptions.  
+  4. Identify obvious causal errors or gaps in reasoning to ensure a coherent logical chain.  
+
+**2. Expression_Inconsistencies**  
+- **Method**:  
+  1. Compare expressions between adjacent steps to confirm that variables, symbols, or forms have not been altered without explanation.  
+  2. If equations are solved or variables are substituted, verify that the substitution or transformation is accurate and accounts for all conditions.  
+  3. Examine symbols, units, and values step by step to ensure consistency throughout the process.  
+  4. Pay special attention to simplifications or reorganizations of complex expressions, ensuring no errors are introduced in these steps.  
+
+**3. Common_Sense_Errors**  
+- **Method**:  
+  1. Check the conclusions or processes against basic common sense to identify obvious contradictions, such as numerical inconsistencies (e.g., negative counts) or statements violating everyday knowledge.  
+  2. For reasoning involving physical, chemical, or other real-world principles, verify that the process aligns with basic facts (e.g., mass cannot be negative, speed cannot exceed the speed of light).  
+  3. Build intuitive expectations for the given problem domain and assess whether the conclusion significantly deviates from reasonable expectations or contains clear common-sense violations.  
+
+**4. Calculation_Errors**  
+- **Method**:  
+  1. Verify each step of the calculation sequentially, checking both basic arithmetic operations (addition, subtraction, multiplication, division) and more complex functional operations.  
+  2. Reverse-check intermediate results to ensure the correctness of calculations.  
+  3. Examine whether intermediate expressions or results are carried over correctly between steps to prevent transcription or input errors.  
+  4. For repetitive or multi-step calculations, independently recompute the results and compare them with the original to confirm consistency.  
+
+**5. Inequality_Errors**  
+- **Method**:  
+  1. Inspect the derivation process of inequalities step by step, ensuring the direction of inequality signs (e.g., ≤ or ≥) is preserved and not incorrectly altered.  
+  2. Verify whether boundary points are explicitly identified and evaluated, especially in handling open or closed intervals.  
+  3. Analyze extreme cases or limiting conditions and ensure they align with the conclusion of the inequality.  
+  4. For inequalities involving multiple variables or conditions, validate each scenario separately to avoid overlooking any possibilities or making incorrect assumptions.  
+
+**6. Formulas_Use_Errors**  
+- **Method**:  
+  1. Confirm that the selected formula is appropriate for the problem and matches the given conditions (e.g., initial values, dimensions, applicability).  
+  2. Check each variable and unit in the formula to ensure their definitions and dimensions align with the formula's requirements.  
+  3. If formulas are transformed or rederived, review the transformation process step by step to ensure correctness.  
+  4. For reasoning involving multiple formulas, confirm that boundary conditions of each formula are respected to prevent errors due to mismatched conditions.  
+
+These methods provide clear guidance for checking each type of error effectively, enabling a large model to perform targeted validations.
